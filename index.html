@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#b83a6b"><title>BUNDO DIAN</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#b83a6b;--pd:#8f2a52;--bg:#f4f2f3;--ink:#2b2226;--mut:#6f6368;--line:#ebe4e7;--ok:#2f8a57;--bad:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+button{font:inherit;cursor:pointer}input,select{font:inherit}
+.demo{background:#3a2a30;color:#fff;font-size:10px;text-align:center;padding:4px 10px}
+.top{background:var(--p);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-weight:700}
+.top button{background:#fff;color:var(--ink);border:0;border-radius:6px;padding:3px 10px;font-size:11px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.pad{padding:12px}.h{font-size:17px;font-weight:700;margin-bottom:8px}.mut{color:var(--mut);font-size:12px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:600;width:100%}
+.btn.s{width:auto;padding:5px 10px;font-size:12px}.btn.o{background:#fff;color:var(--pd);border:1px solid var(--p)}.btn.r{background:var(--bad)}
+.tag{display:inline-block;font-size:10.5px;border-radius:5px;padding:2px 6px;margin:2px 3px 0 0}
+.g{background:#dff3e6;color:#1d6b3f}.y{background:#fdecc8;color:#8a5a00}.rd{background:#fbd9d6;color:#9c2a1f}
+input,select{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;margin:4px 0 10px;background:#fff}
+label{font-size:11.5px;font-weight:600}
+.login{max-width:380px;margin:0 auto;padding:16px}.logo{width:44px;height:44px;border-radius:10px;background:var(--p);margin:6px auto}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.demos button{border:1px solid var(--p);background:#fff;color:var(--pd);border-radius:14px;padding:4px;font-size:11.5px}
+.mob{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--bg)}
+.mob main{flex:1;padding:12px 12px 74px;overflow:auto}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid var(--line);display:flex}
+.nav button{flex:1;border:0;background:none;padding:6px 0;font-size:10px;color:var(--mut)}.nav button i{display:block;font-style:normal;font-size:17px}
+.nav button.on{color:var(--p);font-weight:700}
+.hero{border-radius:12px;color:#fff;padding:14px;margin-bottom:10px;background:linear-gradient(135deg,#b83a6b,#d4577f)}
+.hero b{font-size:22px;display:block}.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.35);margin:8px 0}.bar i{display:block;height:100%;background:#fff;border-radius:4px}
+.kspr{background:#2f8a57;color:#fff;border-radius:12px;padding:12px;margin-bottom:10px}
+.msg{max-width:82%;padding:7px 10px;border-radius:10px;margin:6px 0;font-size:13px}.me{background:var(--p);color:#fff;margin-left:auto}.bot{background:#e9f6ef;border:1px solid #cfe9db}.him{background:#eee}
+.dk{display:flex;min-height:100%}.side{width:210px;background:#fff;border-right:1px solid var(--line);padding:12px;display:flex;flex-direction:column;flex-shrink:0}
+.side button.mi{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;margin-bottom:2px}.side button.on{background:#fbe6ee;color:var(--pd);font-weight:700}
+.dmain{flex:1;padding:18px;min-width:0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.tiles .card{margin:0}.tiles b{font-size:24px;color:var(--pd);display:block}
+.alert{background:#fdecec;border:1px solid #f1b5b0;border-radius:10px;padding:12px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f4cfcb;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid var(--line);font-size:13px}
+.big{width:170px;height:170px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-weight:700;font-size:20px;display:block;margin:18px auto;box-shadow:0 0 0 12px #f6c9c5}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#3a2a30;color:#fff;padding:9px 14px;border-radius:8px;font-size:12.5px;display:none;z-index:9}
+@media(max-width:760px){.dk{flex-direction:column}.side{width:100%;flex-direction:row;overflow-x:auto;gap:4px;padding:8px}.side .mut,.side .who{display:none}.side button.mi{width:auto;white-space:nowrap}}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
+const BANNER='<div class="demo">VERSI DEMO &bull; Algoritma klinis belum divalidasi pakar &bull; Jangan dipakai untuk pasien sungguhan</div>';
+const SEED=[['remaja','Putri Anindya','remaja'],['bidan','Bd. Rina Lestari (Demo)','bidan'],['admin','Admin Puskesmas (Demo)','admin'],['ibu','Siti Aminah','ibu'],['ibu3','Wulan Dari','nifas'],['calin','Calon Pengantin (Demo)','calin'],['dokter','dr. Andika Putra, Sp.OG (Demo)','dokter'],['gizi','Ahli Gizi (Demo)','gizi'],['dinkes','Dinas Kesehatan Kota (Demo)','dinkes']].map(a=>({u:a[0],p:a[0]+'123',n:a[1],r:a[2]}));
+const BTN=[['Remaja (Puteri)','remaja'],['Bidan','bidan'],['Admin','admin'],['Ibu hamil','ibu'],['Ibu nifas','ibu3'],['Calin','calin'],['Dokter Sp.OG','dokter'],['Ahli Gizi','gizi'],['Dinkes','dinkes']];
+const MOB={remaja:[['home','Beranda','127968'],['haid','Haid','127769'],['ttd','TTD','128138'],['chat','Tanya Bidan','128172'],['edu','Edukasi','128218']],
+ibu:[['home','Beranda','127968'],['anak','Anak','128118'],['chat','Tanya Bidan','128172'],['edu','Edukasi','128218'],['dar','Darurat','128680']]};
+MOB.nifas=MOB.ibu;MOB.calin=[['home','Beranda','127968'],['chat','Tanya Bidan','128172'],['edu','Edukasi','128218']];
+const DK={bidan:['Dashboard','Ibu','Remaja','Balita','Pesan','Rujukan','Kalkulator HPL','Edukasi'],admin:['Dashboard','Pengguna','Kalkulator HPL'],dokter:['Dashboard','Rujukan','Kalkulator HPL'],gizi:['Dashboard','Rujukan','Edukasi'],dinkes:['Dashboard','Indikator wilayah']};
+let S={user:LS('bd_sess'),tab:'home',reg:false};
+const users=()=>SEED.concat(LS('bd_users')||[]);
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+function login(u,p){const x=users().find(a=>a.u===u.trim().toLowerCase()&&a.p===p);if(!x)return toast('Username atau kata sandi salah.');S.user=x;S.tab='home';LS('bd_sess',x);render()}
+function logout(){localStorage.removeItem('bd_sess');S.user=null;S.reg=false;render()}
+function register(){const n=$('#rn').value.trim(),u=$('#ru').value.trim().toLowerCase(),p=$('#rp').value,r=$('#rr').value;
+ if(!n||!u||p.length<6)return toast('Isi semua kolom. Kata sandi minimal 6 karakter.');
+ if(users().some(a=>a.u===u))return toast('Username sudah dipakai.');
+ const l=LS('bd_users')||[];l.push({u,p,n,r});LS('bd_users',l);toast('Akun dibuat. Silakan masuk.');S.reg=false;render()}
+function viewLogin(){return BANNER+`<div class="login"><div class="logo"></div><div class="h" style="text-align:center;color:var(--pd)">BUNDO DIAN</div>
+<p class="mut" style="text-align:center;margin-bottom:12px">Asuhan kebidanan terintegrasi dari remaja, calon pengantin, kehamilan, hingga tumbuh kembang anak 0&ndash;5 tahun</p><div class="card">`+
+(S.reg?`<label>Nama lengkap</label><input id="rn"><label>Username</label><input id="ru" autocapitalize="none"><label>Kata sandi</label><input id="rp" type="password"><label>Daftar sebagai</label><select id="rr"><option value="remaja">Remaja putri</option><option value="calin">Calon pengantin</option><option value="ibu">Ibu hamil</option></select><button class="btn" onclick="register()">Daftar</button><p class="mut" style="margin-top:10px;text-align:center">Sudah punya akun? <a href="#" onclick="S.reg=false;render();return false">Masuk</a></p>`:
+`<label>Username</label><input id="lu" autocapitalize="none"><label>Password</label><input id="lp" type="password"><button class="btn" onclick="login($('#lu').value,$('#lp').value)">Masuk</button>
+<p class="mut" style="margin-top:10px">Akun demo (klik untuk masuk):</p><div class="demos">`+BTN.map(b=>`<button onclick="login('${b[1]}','${b[1]}123')">${b[0]}</button>`).join('')+`</div>
+<p class="mut" style="text-align:center">Belum punya akun? <a href="#" onclick="S.reg=true;render();return false">Daftar mandiri (remaja / calon pengantin / ibu)</a></p>`)+`</div></div>`}
+function weeks(){const d=Math.floor((Date.now()-new Date('2026-04-19'))/864e5);return[Math.floor(d/7),d%7]}
+const tg=(c,t)=>`<span class="tag ${c}">${t}</span>`;
+function darurat(){const l=LS('bd_dar')||[];l.unshift({n:S.user.n,t:new Date().toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),id:Date.now()});LS('bd_dar',l);
+ if(navigator.vibrate)navigator.vibrate([300,100,300]);toast('Peringatan terkirim ke bidan Puskesmas. Lokasi GPS ikut dikirim.')}
+function chatView(){const c=LS('bd_chat_'+S.user.u)||[];return`<div class="h">&#128172; Tanya Bidan</div><div class="card">`+(c.length?c.map(m=>`<div class="msg ${m.m?'me':m.b?'bot':'him'}">${m.b?'<b style="font-size:10px">Asisten otomatis</b><br>':''}${m.t}</div>`).join(''):'<p class="mut">Belum ada pesan. Tulis pertanyaan Anda.</p>')+`<div style="display:flex;gap:6px;margin-top:8px"><input id="ci" placeholder="Tulis pesan..." style="margin:0"><button class="btn s" onclick="send()">Kirim</button></div><p class="mut" style="margin-top:8px">Pertanyaan umum dijawab otomatis lalu tetap dibaca bidan. Untuk keadaan darurat gunakan tombol Darurat.</p></div>`}
+function send(){const v=$('#ci').value.trim();if(!v)return;const k='bd_chat_'+S.user.u,c=LS(k)||[];c.push({m:1,t:v});const q=v.toLowerCase();
+ const r=/darah|pendarahan|kejang|kencang|ketuban|pusing|sakit kepala|bengkak/.test(q)?'Gejala ini bisa jadi tanda bahaya. Segera ke Puskesmas atau tekan tombol Darurat.':/tablet|ttd|darah/.test(q)?'Tablet tambah darah diminum 1 tablet setiap hari, dengan air putih atau jus jeruk, jangan dengan teh/kopi/susu.':'Terima kasih. Pesan Anda akan dibaca bidan. Jika mendesak, gunakan tombol Darurat.';
+ c.push({b:1,t:r});LS(k,c);render()}
+function mobView(){const r=S.user.r,t=S.tab,[w,d]=weeks();
+ if(t==='chat')return chatView();
+ if(t==='dar')return`<div class="h">&#128680; Darurat</div><div class="card" style="text-align:center"><p class="mut">Dalam keadaan gawat, ibu cukup menekan satu tombol. Peringatan dan lokasi GPS langsung masuk ke dashboard bidan.</p><button class="big" onclick="darurat()">DARURAT</button></div>`;
+ if(t==='anak')return`<div class="h">Anak saya</div><div class="card"><b>&#128103; Nadia Safitri</b> <span class="mut">3 th 2 bln</span><br>${tg('g','BB/U: Berat badan normal')}${tg('y','TB/U: Pendek (stunted)')}${tg('g','BB/TB: Gizi baik')}<hr style="border:0;border-top:1px solid var(--line);margin:8px 0"><b>&#128102; Rizky Pratama</b> <span class="mut">9 bulan</span><br>${tg('g','BB/U: Berat badan normal')}${tg('g','TB/U: Normal')}${tg('y','Imunisasi jatuh tempo')}</div>`;
+ if(t==='edu')return`<div class="h">Edukasi</div>`+['Mengenal pubertas','Haid sehat dan menstruasi','Cegah anemia dengan tablet tambah darah','Tanda bahaya kehamilan','Gizi seimbang dan ASI eksklusif'].map(x=>`<div class="card">&#128218; ${x}</div>`).join('');
+ if(t==='haid')return`<div class="h">Kalender haid</div><div class="card"><p class="mut">Haid berikutnya diperkirakan</p><b style="font-size:18px">3 Jan 2027</b><p class="mut" style="margin-top:6px">Siklus teratur (28 hari). Konsultasi bila haid terlambat lebih dari 7 hari atau nyeri berat.</p></div>`;
+ if(t==='ttd')return`<div class="h">Tablet tambah darah (TTD)</div><div class="card"><p class="mut">Minum 1 tablet setiap minggu. Target 12 minggu / 52 tablet per tahun.</p><b style="font-size:22px">6/12</b> minggu<div class="bar" style="background:#eee"><i style="width:50%;background:var(--ok)"></i></div><p class="mut">Kepatuhan 50%</p></div>`;
+ if(r==='remaja')return`<div class="h">&#129658; Cek kesehatan remaja</div><div class="card"><b>Hasil cek kesehatan 15 Nov 2026</b><br>${tg('rd','Perlu pemeriksaan / konseling di Puskesmas')}<div class="card" style="margin:8px 0"><span class="mut">IMT menurut umur</span><br><b>17.5</b><br>${tg('g','-1.23 SD &bull; Gizi baik (normal)')}</div><div class="card" style="margin:8px 0"><span class="mut">Hemoglobin</span><br><b>11.4 g/dL</b><br>${tg('y','Anemia ringan')}</div><div class="card" style="margin:8px 0"><span class="mut">LILA</span><br><b>22.8 cm</b><br>${tg('rd','Risiko KEK')}</div><p class="mut">Pola makan perlu diperbaiki: makan sayur dan buah setiap hari; tidak minum teh/kopi bersamaan dengan makan.</p></div>`;
+ if(r==='nifas'){const h=Math.floor((Date.now()-new Date('2026-11-25'))/864e5);return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="h" style="margin:0">Halo, Wulan &#128075;</div><button class="btn s r" onclick="S.tab='dar';render()">&#128680; Darurat</button></div><div class="card"><b>&#128276; Pengingat</b><br>Isi catatan nifas hari ini<br><span class="mut">Kunjungan nifas KF3 (8 &ndash; 28 hari) &bull; 23 Des 2026</span></div><div class="hero"><span>Masa nifas</span><b>Hari ke-${h}</b><span>Melahirkan 25 Nov 2026 &bull; Spontan</span></div><div class="card"><b>Anak saya</b><br>&#128118; Kenzo Pratama <span class="mut">0 bulan</span><br>${tg('g','BB/U: Berat badan normal')}${tg('g','TB/U: Normal')}</div>`}
+ if(r==='calin')return`<div class="h">Halo, calon pengantin &#128075;</div><div class="hero"><span>Pengingat</span><b>Perlu konsultasi kesehatan sebelum hamil</b><span>Rencana menikah 3 Feb 2027</span></div><div class="card"><b>Skrining pranikah</b><br>${tg('g','IMT 20.1 normal')}${tg('y','LILA 23.0 cm: perlu perhatian')}${tg('rd','Status imunisasi TT: belum lengkap')}</div>`;
+ return`<div class="card"><b style="font-size:16px">Siti Aminah</b><p class="mut">26 tahun &bull; Pematang Gubernur &bull; Gol. darah B &bull; TB 156 cm</p></div><div class="hero"><span>Usia kehamilan</span><b>${w} minggu ${d} hari</b><div class="bar"><i style="width:${Math.min(100,w/40*100)}%"></i></div><span>HPHT 19 Apr 2026 &bull; <b style="display:inline;font-size:inherit">HPL 24 Jan 2027</b><br>G2 P1 A0 &bull; Trimester 3</span></div><div class="kspr"><span>Skor Poedji Rochjati (KSPR)</span><br><b style="font-size:22px">2</b> KRR &mdash; Kehamilan Risiko Rendah<p style="font-size:12px">Perawatan oleh bidan; persalinan dapat di Polindes/PMB/Puskesmas oleh bidan.</p></div><div class="card"><b>Kunjungan ANC minimal 6 kali</b><br>${tg('g','K1')}${tg('g','K2')}${tg('g','K3')}${tg('g','K4')}${tg('','K5')}${tg('','K6')}</div>`}
+function dkView(){const r=S.user.r,t=S.tab,dar=LS('bd_dar')||[];
+ if(t==='Kalkulator HPL')return`<div class="h">Kalkulator HPL</div><div class="card" style="max-width:380px"><label>Hari pertama haid terakhir (HPHT)</label><input id="hp" type="date" oninput="hpl()"><div id="ho" class="mut">Masukkan tanggal HPHT.</div></div>`;
+ if(t==='Ibu')return`<div class="h">Ibu hamil</div><div class="card"><table><tr><th>Nama</th><th>Usia hamil</th><th>KSPR</th></tr><tr><td>Siti Aminah</td><td>${weeks()[0]} mgg</td><td>${tg('g','KRR (2)')}</td></tr><tr><td>Fitri Handayani</td><td>36 mgg</td><td>${tg('rd','KRST')}</td></tr><tr><td>Siti Hartini</td><td>20 mgg</td><td>${tg('y','KRT')}</td></tr></table></div>`;
+ if(t!=='Dashboard')return`<div class="h">${t}</div><div class="card"><p class="mut">Halaman ini berisi data contoh dan akan terhubung ke data sungguhan di versi serius.</p></div>`;
+ return`<div class="h" style="font-size:20px">Dashboard</div><p class="mut">UPTD Puskesmas Muara Bangkahulu (DEMO)</p>`+(dar.length?`<div class="alert"><b style="color:var(--bad)">&#128680; Laporan darurat aktif (${dar.length})</b>`+dar.map(x=>`<div class="row"><span><b>${x.n}</b> &bull; ${x.t}</span><span><button class="btn s o">&#128222; Telepon</button> <button class="btn s o">&#128205; Lokasi</button> <button class="btn s r" onclick="tangani(${x.id})">Tangani</button></span></div>`).join('')+`</div>`:'<p class="mut" style="margin:10px 0">Tidak ada laporan darurat aktif.</p>')+
+ `<div class="tiles">${[[1,'Ibu dalam masa nifas'],[1,'EPDS perlu tindak lanjut'],[6,'Pesan belum dibaca'],[2,'Rujukan aktif'],['2/6','Ibu hamil dengan P4K lengkap'],[1,'Calon pengantin']].map(a=>`<div class="card"><b>${a[0]}</b><span class="mut">${a[1]}</span></div>`).join('')}</div><div class="tiles">${[[9,'Ibu hamil aktif'],[2,'Risiko sangat tinggi (KRST)'],[7,'Balita terpantau'],[2,'Balita stunting (TB/U &lt; -2 SD)']].map(a=>`<div class="card"><b>${a[0]}</b><span class="mut">${a[1]}</span></div>`).join('')}</div>`}
+function hpl(){const v=$('#hp').value;if(!v)return;const d=new Date(v),h=new Date(+d+280*864e5),w=Math.floor((Date.now()-d)/864e5);$('#ho').innerHTML=`HPL: <b>${h.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</b><br>Usia kehamilan: ${Math.floor(w/7)} minggu ${w%7} hari`}
+function tangani(id){LS('bd_dar',(LS('bd_dar')||[]).filter(x=>x.id!==id));toast('Laporan ditangani. Status laporan ikut berubah.');render()}
+function render(){const u=S.user,a=$('#app');if(!u){a.innerHTML=viewLogin();return}
+ if(MOB[u.r]){const n=MOB[u.r];if(!n.some(x=>x[0]===S.tab))S.tab='home';
+  a.innerHTML=`<div class="mob">${BANNER}<div class="top"><span>BUNDO DIAN</span><button onclick="logout()">Keluar</button></div><main>${mobView()}</main><div class="nav">${n.map(x=>`<button class="${S.tab===x[0]?'on':''}" onclick="S.tab='${x[0]}';render()"><i>&#${x[2]};</i>${x[1]}</button>`).join('')}</div></div>`}
+ else{const m=DK[u.r]||DK.bidan;if(!m.includes(S.tab))S.tab='Dashboard';
+  a.innerHTML=BANNER+`<div class="dk"><div class="side"><b style="color:var(--pd);font-size:15px">BUNDO DIAN</b><span class="mut" style="margin-bottom:10px">Asuhan Kebidanan Berkesinambungan</span>${m.map(x=>`<button class="mi ${S.tab===x?'on':''}" onclick="S.tab='${x}';render()">${x}</button>`).join('')}<div class="who" style="margin-top:auto"><b>${u.n}</b><br><span class="mut">${u.r}</span><br><a href="#" onclick="logout();return false" style="color:var(--p)">Keluar</a></div></div><div class="dmain">${dkView()}</div></div>`}}
+if(S.user&&!users().some(x=>x.u===S.user.u))S.user=null;render();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
